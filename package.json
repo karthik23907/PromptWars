@@ -1,0 +1,8 @@
+{
+  "name": "nextup",
+  "version": "2.0.0",
+  "description": "Context-aware study assistant that picks your next best task",
+  "type": "module",
+  "scripts": { "test": "node --test", "start": "npx serve .", "evals": "node scripts/evals.js" },
+  "license": "MIT"
+}

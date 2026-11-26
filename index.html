@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://generativelanguage.googleapis.com">
+<title>NextUp: what should I work on now?</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<a class="skip" href="#answer">Skip to recommendation</a>
+<header><h1>NextUp</h1><p>Tell us your time and energy. We pick the task to do now, and say why.</p></header>
+<main>
+  <section aria-labelledby="ctx-h">
+    <h2 id="ctx-h">Right now</h2>
+    <div class="row">
+      <label>Minutes free <input id="minutes" type="number" min="5" max="600" value="60" inputmode="numeric"></label>
+      <label>Energy <select id="energy"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+    </div>
+  </section>
+  <section aria-labelledby="plan-h">
+    <h2 id="plan-h">Your session plan</h2>
+    <ol id="plan"></ol>
+    <p id="progress" class="muted"></p>
+  </section>
+  <section aria-labelledby="stats-h">
+    <h2 id="stats-h">Progress</h2>
+    <p id="streak" class="muted"></p>
+    <div id="bars" class="bars" role="img" aria-label="Tasks completed per day, last 7 days"></div>
+  </section>
+  <section aria-labelledby="ai-h">
+    <h2 id="ai-h">AI coach (optional)</h2>
+    <details>
+      <summary>Gemini API key</summary>
+      <label>Gemini API key <input id="apikey" type="password" autocomplete="off" placeholder="Kept in this tab only"></label>
+      <p class="muted">Never saved to disk or sent anywhere except Google's API. The plan works without it.</p>
+    </details>
+    <button type="button" id="explain" class="ghost">Explain my pick</button>
+    <p id="ai-out" role="status" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="quick-h">
+    <h2 id="quick-h">Quick add with AI</h2>
+    <form id="quick" novalidate>
+      <label>Describe it <input id="quick-text" maxlength="200" autocomplete="off" placeholder="DBMS record by Friday, 2 hours, hard"></label>
+      <button type="submit">Add</button>
+      <p id="quick-msg" class="muted" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section aria-labelledby="add-h">
+    <h2 id="add-h">Add a task</h2>
+    <form id="form" novalidate>
+      <label>Task <input id="title" maxlength="80" required autocomplete="off"></label>
+      <div class="row">
+        <label>Time needed (min) <input id="tmin" type="number" min="5" max="600" value="30" inputmode="numeric"></label>
+        <label>Deadline <input id="deadline" type="date" required></label>
+      </div>
+      <div class="row">
+        <label>Importance <select id="importance"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option></select></label>
+        <label>Mental effort <select id="demand"><option value="low">Light</option><option value="high">Demanding</option></select></label>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <button type="submit">Add task</button>
+    </form>
+  </section>
+  <section id="answer" aria-labelledby="ans-h" aria-live="polite" tabindex="-1">
+    <h2 id="ans-h">Do this next</h2>
+    <div id="result"></div>
+  </section>
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">Your tasks</h2>
+    <ul id="list"></ul>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
