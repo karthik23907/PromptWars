@@ -80,3 +80,4 @@ Open `index.html` via any static server (`npm start`). Set free minutes and ener
 - The scoring logic (`judge`, `evaluate`) is tested offline with stub models; no API key is needed for `npm test`.
 - **Fixed**: "today" now uses the local date everywhere (was UTC in the progress counter).
 - The rule engine still decides what to do next; AI only parses, splits and explains, and every feature fails safe without a key.
+
